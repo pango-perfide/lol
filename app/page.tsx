@@ -1,11 +1,11 @@
 "use client";
 
 const links = [
-  { href: "/profile", title: "Créer mon profil", text: "Présente ton rôle, ton niveau et tes disponibilités." },
-  { href: "/team", title: "Créer une équipe", text: "Rassemble tes joueurs et définis tes besoins." },
-  { href: "/recruitment", title: "Publier une annonce", text: "Recherche les rôles manquants pour ton équipe." },
-  { href: "/search", title: "Rechercher une équipe", text: "Découvre les annonces et postule directement." },
-  { href: "/team/applications", title: "Gérer les candidatures", text: "Consulte les candidatures et réponds aux joueurs." },
+  { href: "/profile", title: "👤 Créer mon profil", text: "Présente ton rôle, ton niveau et tes disponibilités." },
+  { href: "/team", title: "🛡️ Créer une équipe", text: "Rassemble tes joueurs et définis tes besoins." },
+  { href: "/recruitment", title: "📣 Publier une annonce", text: "Recherche les rôles manquants pour ton équipe." },
+  { href: "/search", title: "🔎 Rechercher une équipe", text: "Découvre les annonces et postule directement." },
+  { href: "/team/applications", title: "📬 Gérer les candidatures", text: "Consulte les candidatures et réponds aux joueurs." },
 ];
 
 export default function HomePage() {
@@ -13,7 +13,7 @@ export default function HomePage() {
     <main style={pageStyle}>
       <nav style={navStyle}>
         <a href="/" style={brandStyle}>League Team Hub</a>
-        <a href="/search" style={navLinkStyle}>Voir les annonces</a>
+        <a href="/search" style={navLinkStyle}>📋 Voir les annonces</a>
       </nav>
 
       <section style={heroStyle}>
@@ -22,8 +22,8 @@ export default function HomePage() {
         <h1 style={titleStyle}>Trouve ton équipe.<br /><span style={{ color: "#b99cff" }}>Construis ta légende.</span></h1>
         <p style={introStyle}>League Team Hub connecte les joueurs et les équipes qui partagent le même rôle, le même niveau et les mêmes objectifs.</p>
         <div style={heroActionsStyle}>
-          <a href="/profile" style={primaryButtonStyle}>Créer mon profil</a>
-          <a href="/search" style={secondaryButtonStyle}>Rechercher une équipe</a>
+          <a href="/profile" style={primaryButtonStyle}>👤 Créer mon profil</a>
+          <a href="/search" style={secondaryButtonStyle}>🔎 Rechercher une équipe</a>
         </div>
       </section>
 
