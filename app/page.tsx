@@ -995,3 +995,6 @@ export default function HomePage() {
     </main>
   )
 }
+<a href="/search">
+  Rechercher une équipe
+</a>
