@@ -1,19 +1,19 @@
-import type { Metadata } from "next"
-import type { ReactNode } from "react"
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "League Team Hub",
-  description: "Plateforme de recrutement pour équipes League of Legends",
-}
+  title: "NexusCrew",
+  description: "NexusCrew, la plateforme pour trouver des joueurs et créer des équipes.",
+};
 
 export default function RootLayout({
   children,
-}: {
-  children: ReactNode
-}) {
+}: Readonly<{
+  children: ReactNode;
+}>) {
   return (
     <html lang="fr">
       <body>{children}</body>
     </html>
-  )
+  );
 }
