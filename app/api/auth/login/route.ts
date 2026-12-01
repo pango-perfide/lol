@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "../../../../lib/db";
 import { verifyPassword } from "../../../../lib/auth";
@@ -13,6 +13,26 @@ async function ensureUsersTable() {
       last_login_at TIMESTAMP NULL
     )
   `);
+}
+
+function encodeBase64Url(value: string) {
+  return Buffer.from(value).toString("base64url");
+}
+
+function createSessionToken(userId: number, email: string) {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret) throw new Error("AUTH_SECRET is not configured");
+
+  const payload = encodeBase64Url(
+    JSON.stringify({
+      sub: userId,
+      email,
+      exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 7,
+      nonce: randomBytes(16).toString("hex"),
+    })
+  );
+  const signature = createHmac("sha256", secret).update(payload).digest("base64url");
+  return `${payload}.${signature}`;
 }
 
 export async function POST(request: Request) {
@@ -37,7 +57,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "E-mail ou mot de passe incorrect." }, { status: 401 });
     }
 
-    const sessionToken = randomBytes(32).toString("hex");
+    const sessionToken = createSessionToken(user.id, user.email);
     await db.execute("UPDATE users SET last_login_at = CURRENT_TIMESTAMP WHERE id = ?", [user.id]);
 
     const response = NextResponse.json({ message: "Connexion réussie.", email: user.email });
