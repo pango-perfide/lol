@@ -17,6 +17,7 @@ export default function HomePage() {
       </nav>
 
       <section style={heroStyle}>
+        <p style={mainTitleStyle}>League Team Hub</p>
         <p style={eyebrowStyle}>LEAGUE OF LEGENDS · RECRUTEMENT</p>
         <h1 style={titleStyle}>Trouve ton équipe.<br /><span style={{ color: "#b99cff" }}>Construis ta légende.</span></h1>
         <p style={introStyle}>League Team Hub connecte les joueurs et les équipes qui partagent le même rôle, le même niveau et les mêmes objectifs.</p>
@@ -54,6 +55,7 @@ const navStyle = { display: "flex", justifyContent: "space-between", alignItems:
 const brandStyle = { color: "white", textDecoration: "none", fontSize: "20px", fontWeight: "800" };
 const navLinkStyle = { color: "#c8b9ff", textDecoration: "none", fontWeight: "700" };
 const heroStyle = { maxWidth: "900px", margin: "0 auto", padding: "100px 28px 90px" };
+const mainTitleStyle = { margin: 0, color: "#ffffff", fontSize: "clamp(30px, 5vw, 52px)", lineHeight: 1, fontWeight: "900", letterSpacing: "-1px" };
 const eyebrowStyle = { color: "#a98cff", fontSize: "12px", letterSpacing: "2px", fontWeight: "800" };
 const titleStyle = { margin: "20px 0", fontSize: "clamp(42px, 8vw, 78px)", lineHeight: 1.02, letterSpacing: "-2px" };
 const introStyle = { maxWidth: "650px", color: "#bdb7cf", fontSize: "18px", lineHeight: 1.7 };
