@@ -17,7 +17,7 @@ export default function HomePage() {
       </nav>
 
       <section style={heroStyle}>
-        <p style={mainTitleStyle}>League Team Hub</p>
+        <p style={mainTitleStyle}>NexusCrew</p>
         <p style={eyebrowStyle}>LEAGUE OF LEGENDS · RECRUTEMENT</p>
         <h1 style={titleStyle}>Trouve ton équipe.<br /><span style={{ color: "#b99cff" }}>Construis ta légende.</span></h1>
         <p style={introStyle}>League Team Hub connecte les joueurs et les équipes qui partagent le même rôle, le même niveau et les mêmes objectifs.</p>
