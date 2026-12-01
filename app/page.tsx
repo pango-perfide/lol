@@ -48,7 +48,8 @@ export default function HomePage() {
   );
 }
 
-const pageStyle = { minHeight: "100vh", background: "#0d0b18", color: "#f4f1ff", fontFamily: "Arial, sans-serif" };
+const backgroundImage = "url(https://storage.googleapis.com/hostinger-agents-public-assets-prod/assets/46804562-bcbe-40af-8266-40b537c05f8f.png)";
+const pageStyle = { minHeight: "100vh", backgroundColor: "#0d0b18", backgroundImage: `linear-gradient(90deg, rgba(13, 11, 24, 0.96) 0%, rgba(13, 11, 24, 0.78) 48%, rgba(13, 11, 24, 0.55) 100%), ${backgroundImage}`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed", color: "#f4f1ff", fontFamily: "Arial, sans-serif" };
 const navStyle = { display: "flex", justifyContent: "space-between", alignItems: "center", maxWidth: "1180px", margin: "0 auto", padding: "24px 28px" };
 const brandStyle = { color: "white", textDecoration: "none", fontSize: "20px", fontWeight: "800" };
 const navLinkStyle = { color: "#c8b9ff", textDecoration: "none", fontWeight: "700" };
@@ -62,8 +63,8 @@ const secondaryButtonStyle = { display: "inline-block", padding: "14px 20px", bo
 const sectionStyle = { maxWidth: "1180px", margin: "0 auto", padding: "70px 28px" };
 const headingStyle = { margin: "10px 0 30px", fontSize: "clamp(30px, 5vw, 48px)" };
 const gridStyle = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" };
-const cardStyle = { display: "block", padding: "24px", minHeight: "160px", border: "1px solid #40395d", borderRadius: "16px", background: "#19152b", color: "white", textDecoration: "none" };
+const cardStyle = { display: "block", padding: "24px", minHeight: "160px", border: "1px solid #40395d", borderRadius: "16px", background: "rgba(25, 21, 43, 0.9)", color: "white", textDecoration: "none" };
 const arrowStyle = { color: "#a98cff", fontSize: "26px" };
 const cardTitleStyle = { margin: "22px 0 8px", fontSize: "19px" };
 const cardTextStyle = { margin: 0, color: "#bdb7cf", lineHeight: 1.5 };
-const footerStyle = { display: "flex", justifyContent: "space-between", gap: "20px", maxWidth: "1180px", margin: "0 auto", padding: "30px 28px 45px", borderTop: "1px solid #2b2540", color: "#77718d", fontSize: "13px", flexWrap: "wrap" as const };
+const footerStyle = { display: "flex", justifyContent: "space-between", gap: "20px", maxWidth: "1180px", margin: "0 auto", padding: "30px 28px 45px", borderTop: "1px solid rgba(43, 37, 64, 0.8)", color: "#77718d", fontSize: "13px", flexWrap: "wrap" as const };
