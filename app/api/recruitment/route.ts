@@ -1,6 +1,35 @@
 import { NextResponse } from "next/server";
 import { db } from "../../../lib/db";
 
+export async function GET() {
+  try {
+    const [rows] = await db.execute(`
+      SELECT
+        recruitment_posts.id,
+        recruitment_posts.role_recherche,
+        recruitment_posts.niveau_minimum,
+        recruitment_posts.description,
+        recruitment_posts.horaires,
+        recruitment_posts.places,
+        recruitment_posts.created_at,
+        teams.nom AS equipe
+      FROM recruitment_posts
+      INNER JOIN teams
+        ON teams.id = recruitment_posts.team_id
+      ORDER BY recruitment_posts.created_at DESC
+    `);
+
+    return NextResponse.json(rows);
+  } catch (error) {
+    console.error("Recruitment list error:", error);
+
+    return NextResponse.json(
+      { message: "Impossible de charger les annonces." },
+      { status: 500 }
+    );
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
