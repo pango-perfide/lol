@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import NotificationBell from "../components/NotificationBell";
 
 export const metadata: Metadata = {
   title: "NexusCrew",
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        <NotificationBell />
+        {children}
+      </body>
     </html>
   );
 }
