@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 
 const backgroundImage = "url(https://storage.googleapis.com/hostinger-agents-public-assets-prod/assets/3c035f7b-6d03-4045-8c09-91b2dcf255c3.png)";
 
-export default function LoginPage() {
+function LoginForm() {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/profile";
   const [email, setEmail] = useState("");
@@ -54,6 +54,18 @@ export default function LoginPage() {
         <p style={footerTextStyle}>Pas encore de compte ? <a href="/register" style={linkStyle}>Créer un compte</a></p>
       </section>
     </main>
+  );
+}
+
+function LoginLoading() {
+  return <main style={pageStyle}><section style={cardStyle}><p style={mutedStyle}>Chargement de la connexion...</p></section></main>;
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<LoginLoading />}>
+      <LoginForm />
+    </Suspense>
   );
 }
 
