@@ -1,4 +1,5 @@
 import ProfileSync from "../../components/ProfileSync";
+import RiotAccountCard from "../../components/RiotAccountCard";
 
 export default function ProfileLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,6 +8,7 @@ export default function ProfileLayout({ children }: { children: React.ReactNode 
       <div style={{ position: "relative", zIndex: 1 }}>
         <ProfileSync />
         {children}
+        <div style={{ width: "100%", maxWidth: "680px", margin: "-24px auto 48px", padding: "0 20px", boxSizing: "border-box" }}><RiotAccountCard /></div>
       </div>
     </div>
   );
