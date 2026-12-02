@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export default function AccountNickname() {
   const [nickname, setNickname] = useState("");
-
-  useEffect(() => {
-    let active = true;
+  const loadNickname = useCallback(() => {
     fetch("/api/auth/me", { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
-      .then((data) => { if (active && data?.pseudo) setNickname(data.pseudo); })
+      .then((data) => setNickname(data?.pseudo || ""))
       .catch(() => {});
-    return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    loadNickname();
+    window.addEventListener("nexuscrew:pseudo-updated", loadNickname);
+    return () => window.removeEventListener("nexuscrew:pseudo-updated", loadNickname);
+  }, [loadNickname]);
 
   if (!nickname) return null;
   return (
