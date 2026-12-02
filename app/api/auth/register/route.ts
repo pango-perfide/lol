@@ -49,7 +49,8 @@ export async function POST(request: Request) {
     );
 
     try {
-      await sendVerificationEmail(email, rawToken, new URL(request.url).origin);
+      const publicOrigin = process.env.PUBLIC_SITE_URL || "https://galactic-floralwhite-porcupine-48.hostingersite.com";
+      await sendVerificationEmail(email, rawToken, publicOrigin);
     } catch (emailError) {
       await db.execute("DELETE FROM users WHERE id = ?", [(result as { insertId: number }).insertId]);
       throw emailError;
