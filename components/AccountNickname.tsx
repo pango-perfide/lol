@@ -1,0 +1,23 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export default function AccountNickname() {
+  const [nickname, setNickname] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => { if (active && data?.pseudo) setNickname(data.pseudo); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  if (!nickname) return null;
+  return (
+    <a href="/profile" aria-label={`Profil de ${nickname}`} style={{ position: "fixed", top: "18px", right: "82px", zIndex: 60, padding: "10px 14px", borderRadius: "999px", background: "rgba(25, 21, 43, .94)", border: "1px solid #8d62f5", color: "#f2edff", textDecoration: "none", fontWeight: "bold", boxShadow: "0 8px 24px rgba(0,0,0,.3)" }}>
+      👤 {nickname}
+    </a>
+  );
+}
