@@ -19,16 +19,25 @@ function getUserId(request: Request) {
 
 export async function POST(request: Request) {
   const userId = getUserId(request);
-  if (!userId) return NextResponse.json({ message: "Connecte-toi pour enregistrer ton pseudo." }, { status: 401 });
+  if (!userId) return NextResponse.json({ message: "Connecte-toi pour enregistrer ton profil." }, { status: 401 });
   try {
     const body = await request.json();
-    const pseudo = String(body.pseudo || "").trim();
-    if (pseudo.length < 2 || pseudo.length > 32) return NextResponse.json({ message: "Le pseudo doit contenir entre 2 et 32 caractères." }, { status: 400 });
+    const pseudo = body.pseudo === undefined ? undefined : String(body.pseudo || "").trim();
+    const riotId = body.riotId === undefined ? undefined : String(body.riotId || "").trim();
+    const riotRegion = body.riotRegion === undefined ? undefined : String(body.riotRegion || "").trim();
+    if (pseudo !== undefined && (pseudo.length < 2 || pseudo.length > 32)) return NextResponse.json({ message: "Le pseudo doit contenir entre 2 et 32 caractères." }, { status: 400 });
+    if (riotId !== undefined && (riotId.length < 3 || riotId.length > 80 || !riotId.includes("#"))) return NextResponse.json({ message: "Le Riot ID doit utiliser le format Pseudo#TAG." }, { status: 400 });
     try { await db.execute("ALTER TABLE users ADD COLUMN pseudo VARCHAR(80) NULL"); } catch {}
-    await db.execute("UPDATE users SET pseudo = ? WHERE id = ?", [pseudo, userId]);
-    return NextResponse.json({ message: "Pseudo enregistré.", pseudo });
+    try { await db.execute("ALTER TABLE users ADD COLUMN riot_id VARCHAR(120) NULL"); } catch {}
+    try { await db.execute("ALTER TABLE users ADD COLUMN riot_region VARCHAR(20) NULL"); } catch {}
+    const updates: string[] = []; const values: string[] = [];
+    if (pseudo !== undefined) { updates.push("pseudo = ?"); values.push(pseudo); }
+    if (riotId !== undefined) { updates.push("riot_id = ?"); values.push(riotId); }
+    if (riotRegion !== undefined) { updates.push("riot_region = ?"); values.push(riotRegion); }
+    if (updates.length) { values.push(String(userId)); await db.execute(`UPDATE users SET ${updates.join(", ")} WHERE id = ?`, values); }
+    return NextResponse.json({ message: "Profil enregistré.", pseudo, riotId, riotRegion });
   } catch (error) {
     console.error("Profile save error:", error);
-    return NextResponse.json({ message: "Impossible d'enregistrer le pseudo." }, { status: 500 });
+    return NextResponse.json({ message: "Impossible d'enregistrer le profil." }, { status: 500 });
   }
 }
