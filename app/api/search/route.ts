@@ -5,7 +5,8 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const type = url.searchParams.get("type") === "teams" ? "teams" : "players";
-    const query = `%${(url.searchParams.get("q") || "").trim()}%`;
+    const rawQuery = (url.searchParams.get("q") || "").trim();
+    const query = `%${rawQuery}%`;
     const role = url.searchParams.get("role") || "";
     const niveau = url.searchParams.get("niveau") || "";
 
@@ -15,7 +16,7 @@ export async function GET(request: Request) {
          FROM teams
          WHERE (nom LIKE ? OR description LIKE ?)
          AND (? = '' OR niveau = ?)
-         ORDER BY created_at DESC`,
+         ORDER BY id DESC`,
         [query, query, niveau, niveau]
       );
 
@@ -24,13 +25,13 @@ export async function GET(request: Request) {
 
     const [rows] = await db.execute(
       `SELECT id, pseudo, role_principal, niveau, jours_disponibles,
-              heure_debut, heure_fin, experience, description
+              heure_debut, heure_fin
        FROM players
-       WHERE (pseudo LIKE ? OR description LIKE ? OR experience LIKE ?)
+       WHERE pseudo LIKE ?
        AND (? = '' OR role_principal = ?)
        AND (? = '' OR niveau = ?)
-       ORDER BY created_at DESC`,
-      [query, query, query, role, role, niveau, niveau]
+       ORDER BY id DESC`,
+      [query, role, role, niveau, niveau]
     );
 
     return NextResponse.json(rows);
