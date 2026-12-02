@@ -4,6 +4,8 @@ import { db } from "../../../../lib/db";
 import { hashPassword } from "../../../../lib/auth";
 import { sendVerificationEmail } from "../../../../lib/email";
 
+const PUBLIC_SITE_URL = "https://galactic-floralwhite-porcupine-48.hostingersite.com";
+
 async function ensureUsersTable() {
   await db.execute(`
     CREATE TABLE IF NOT EXISTS users (
@@ -49,8 +51,7 @@ export async function POST(request: Request) {
     );
 
     try {
-      const publicOrigin = process.env.PUBLIC_SITE_URL || "https://galactic-floralwhite-porcupine-48.hostingersite.com";
-      await sendVerificationEmail(email, rawToken, publicOrigin);
+      await sendVerificationEmail(email, rawToken, PUBLIC_SITE_URL);
     } catch (emailError) {
       await db.execute("DELETE FROM users WHERE id = ?", [(result as { insertId: number }).insertId]);
       throw emailError;
