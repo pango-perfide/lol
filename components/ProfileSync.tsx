@@ -13,7 +13,10 @@ export default function ProfileSync() {
         const pseudo = String(profile.pseudo || "").trim();
         if (!pseudo || pseudo === lastPseudo) return;
         const response = await fetch("/api/profile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pseudo }) });
-        if (response.ok) lastPseudo = pseudo;
+        if (response.ok) {
+          lastPseudo = pseudo;
+          window.dispatchEvent(new Event("nexuscrew:pseudo-updated"));
+        }
       } catch {}
     };
     sync();
