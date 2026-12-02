@@ -30,7 +30,7 @@ export async function GET(request: Request) {
       "UPDATE users SET email_verified_at = CURRENT_TIMESTAMP, verification_token = NULL, verification_expires_at = NULL WHERE id = ?",
       [user.id]
     );
-    return NextResponse.redirect(new URL("/login?verified=success", request.url));
+    return NextResponse.redirect(new URL("/verification-success", request.url));
   } catch (error) {
     console.error("Email verification error:", error);
     return NextResponse.redirect(new URL("/login?verified=error", request.url));
