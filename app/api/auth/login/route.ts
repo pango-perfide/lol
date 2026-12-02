@@ -13,8 +13,7 @@ async function ensureUsersTable() {
       last_login_at TIMESTAMP NULL,
       email_verified_at TIMESTAMP NULL,
       verification_token VARCHAR(128) NULL,
-      verification_expires_at TIMESTAMP NULL,
-      last_login_at TIMESTAMP NULL
+      verification_expires_at TIMESTAMP NULL
     )
   `);
   try { await db.execute("ALTER TABLE users ADD COLUMN email_verified_at TIMESTAMP NULL"); } catch {}
