@@ -16,17 +16,11 @@ async function ensureTables() {
 
 export async function GET() {
   try {
-    const [rows] = await db.execute(`
-      SELECT applications.id, applications.message, applications.status,
-             players.pseudo, players.role_principal, players.niveau,
-             recruitment_posts.role_recherche,
-             recruitment_posts.niveau_minimum,
-             recruitment_posts.equipe
-      FROM applications
-      INNER JOIN players ON players.id = applications.player_id
-      INNER JOIN recruitment_posts ON recruitment_posts.id = applications.recruitment_post_id
-      ORDER BY applications.id DESC
-    `);
+    const [rows] = await db.execute(
+      `SELECT id, player_id, recruitment_post_id, message, status
+       FROM applications
+       ORDER BY id DESC`
+    );
     return NextResponse.json(rows);
   } catch (error) {
     console.error("Application list error:", error);
