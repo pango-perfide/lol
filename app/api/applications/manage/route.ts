@@ -19,11 +19,12 @@ export async function GET() {
     const [rows] = await db.execute(`
       SELECT applications.id, applications.message, applications.status,
              players.pseudo, players.role_principal, players.niveau,
-             recruitment_posts.roles_recherche, teams.nom AS equipe
+             recruitment_posts.role_recherche,
+             recruitment_posts.niveau_minimum,
+             recruitment_posts.equipe
       FROM applications
       INNER JOIN players ON players.id = applications.player_id
       INNER JOIN recruitment_posts ON recruitment_posts.id = applications.recruitment_post_id
-      INNER JOIN teams ON teams.id = recruitment_posts.team_id
       ORDER BY applications.id DESC
     `);
     return NextResponse.json(rows);
@@ -49,7 +50,10 @@ export async function PATCH(request: Request) {
 
     if (application?.applicant_email) {
       const message = status === "accepted" ? "Ta candidature a été acceptée." : "Ta candidature a été refusée.";
-      await db.execute("INSERT INTO notifications (recipient_email, message, kind) VALUES (?, ?, 'application')", [application.applicant_email, message]);
+      await db.execute(
+        "INSERT INTO notifications (recipient_email, message, kind) VALUES (?, ?, 'application')",
+        [application.applicant_email, message]
+      );
     }
 
     return NextResponse.json({ message: "La candidature a été mise à jour." });
