@@ -17,14 +17,14 @@ async function ensureTables() {
 export async function GET() {
   try {
     const [rows] = await db.execute(`
-      SELECT applications.id, applications.message, applications.status, applications.created_at,
+      SELECT applications.id, applications.message, applications.status,
              players.pseudo, players.role_principal, players.niveau,
              recruitment_posts.roles_recherche, teams.nom AS equipe
       FROM applications
       INNER JOIN players ON players.id = applications.player_id
       INNER JOIN recruitment_posts ON recruitment_posts.id = applications.recruitment_post_id
       INNER JOIN teams ON teams.id = recruitment_posts.team_id
-      ORDER BY applications.created_at DESC
+      ORDER BY applications.id DESC
     `);
     return NextResponse.json(rows);
   } catch (error) {
