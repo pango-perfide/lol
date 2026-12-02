@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "../../../../lib/db";
 
+const PUBLIC_SITE_URL = "https://galactic-floralwhite-porcupine-48.hostingersite.com";
+
 async function ensureUsersTable() {
   try { await db.execute("ALTER TABLE users ADD COLUMN email_verified_at TIMESTAMP NULL"); } catch {}
   try { await db.execute("ALTER TABLE users ADD COLUMN verification_token VARCHAR(128) NULL"); } catch {}
@@ -34,8 +36,8 @@ async function verifyToken(request: Request) {
 
 export async function GET(request: Request) {
   const token = new URL(request.url).searchParams.get("token") || "";
-  if (!token) return NextResponse.redirect(new URL("/login?verified=invalid", request.url));
-  return NextResponse.redirect(new URL(`/verify-email?token=${encodeURIComponent(token)}`, request.url));
+  if (!token) return NextResponse.redirect(new URL("/login?verified=invalid", PUBLIC_SITE_URL));
+  return NextResponse.redirect(new URL(`/verify-email?token=${encodeURIComponent(token)}`, PUBLIC_SITE_URL));
 }
 
 export async function POST(request: Request) {
